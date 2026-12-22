@@ -453,7 +453,8 @@ $('#yr').textContent=new Date().getFullYear();
 const launchEl=$('#launch');let launching=false;
 const startSite=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('go')));
 (function(){
- if(!launchEl){startSite();return}
+ let seen=false;try{seen=sessionStorage.getItem('kv-launched')==='1';sessionStorage.setItem('kv-launched','1')}catch(e){}
+ if(!launchEl||seen){launchEl&&launchEl.remove();startSite();return}
  launching=true;launchEl.hidden=false;scrollTo(0,0);
  const block=e=>{if(launching){e.preventDefault();e.stopImmediatePropagation()}};
  ['wheel','touchmove'].forEach(t=>addEventListener(t,block,{passive:false,capture:true}));
