@@ -209,7 +209,7 @@ section.s>.wrap,#contact>.wrap{position:relative;z-index:1}
 /* ---------- first-visit launch ---------- */
 #launch{position:fixed;inset:0;z-index:200;background:#0a0a0b;color:#ececec;overflow:hidden;--r:0px;--cx:0px;--cy:0px}
 #launch.reveal{-webkit-mask:radial-gradient(circle at var(--cx) var(--cy),transparent calc(var(--r) - 1px),#000 calc(var(--r) + 220px));mask:radial-gradient(circle at var(--cx) var(--cy),transparent calc(var(--r) - 1px),#000 calc(var(--r) + 220px))}
-#launch .fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#launch .sky,#launch .fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .lp-rocket{position:absolute;left:0;top:0;width:clamp(34px,4.2vw,58px);will-change:transform;color:#f2f2f2}
 .lp-rocket svg{display:block;width:100%;height:auto;overflow:visible}
 .lp-flame{transform-origin:50% 0;transform:scaleY(0);opacity:0;transition:transform .35s,opacity .2s}
@@ -231,15 +231,29 @@ section.s>.wrap,#contact>.wrap{position:relative;z-index:1}
 .lp-skip{position:absolute;right:20px;top:20px;min-height:36px;padding:0 14px;border-radius:99px;border:1px solid #2a2a2e;background:transparent;color:#8a8a8f;font:500 12px Geist,sans-serif;cursor:pointer;transition:opacity .4s}
 .lp-skip:hover{color:#fff;border-color:#555}
 .reveal .lp-skip,.reveal .lp-count{opacity:0;transition:opacity .4s}
+.lp-moon{position:absolute;right:13%;top:13%;width:clamp(56px,7vw,96px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fbf7ea,#d9d4c4 55%,#a9a496);box-shadow:0 0 60px 10px rgba(240,235,215,.12),0 0 140px 40px rgba(240,235,215,.06);opacity:0;animation:moonin 1.4s .2s ease forwards}
+.lp-moon::before,.lp-moon::after{content:"";position:absolute;border-radius:50%;background:rgba(120,115,100,.28)}
+.lp-moon::before{width:22%;height:22%;left:24%;top:52%}
+.lp-moon::after{width:14%;height:14%;left:58%;top:26%}
+@keyframes moonin{to{opacity:1}}
+.lp-boom{position:absolute;left:var(--bx);top:var(--by);width:var(--bd);height:var(--bd);margin:calc(var(--bd)/-2) 0 0 calc(var(--bd)/-2);border-radius:50%;pointer-events:none;transform:scale(0);opacity:0;
+ background:radial-gradient(circle,#fffbe8 0,#ffe39a 5%,#ffb347 14%,#ff7a1a 32%,#ff5a0a 60%,#f24a05 100%)}
+.boom .lp-boom{opacity:1;animation:boom .75s cubic-bezier(.12,.75,.2,1) forwards}
+@keyframes boom{0%{transform:scale(0)}100%{transform:scale(1)}}
+.lp-white{position:absolute;inset:0;background:#fff8e6;opacity:0;pointer-events:none}
+.boom .lp-white{animation:whiteflash .45s ease-out forwards}
+@keyframes whiteflash{0%{opacity:0}10%{opacity:.9}100%{opacity:0}}
+.boom .lp-count,.boom .lp-skip{opacity:0;transition:opacity .2s}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <div id="launch" aria-hidden="true" hidden>
+  <canvas class="sky"></canvas>
+  <div class="lp-moon"></div>
   <div class="lp-flash"></div>
   <span class="lp-ring"></span><span class="lp-ring r2"></span>
   <div class="lp-pad"></div>
-  <canvas class="fx"></canvas>
   <div class="lp-rocket">
     <svg viewBox="0 0 60 170">
       <defs>
@@ -253,6 +267,9 @@ section.s>.wrap,#contact>.wrap{position:relative;z-index:1}
       <path d="M14 92 L46 92" stroke="#0a0a0b" stroke-width="1.5" opacity=".5"/>
     </svg>
   </div>
+  <div class="lp-boom"></div>
+  <canvas class="fx"></canvas>
+  <div class="lp-white"></div>
   <div class="lp-count">Launch sequence<b id="lpN">T–3</b></div>
   <button class="lp-skip" type="button">Skip intro</button>
 </div>
@@ -432,65 +449,81 @@ section.s>.wrap,#contact>.wrap{position:relative;z-index:1}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('#yr').textContent=new Date().getFullYear();
-/* ---------- first-visit launch: pad on the left, ignition, blast, curved flight to the right, site opens behind the trail ---------- */
+/* ---------- launch intro: night sky, ignition, liftoff, curved flight, mid-air explosion floods the screen orange, then the site eases in ---------- */
 const launchEl=$('#launch');let launching=false;
 const startSite=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('go')));
 (function(){
- if(!launchEl){launchEl&&launchEl.remove();startSite();return}
+ if(!launchEl){startSite();return}
  launching=true;launchEl.hidden=false;scrollTo(0,0);
  const block=e=>{if(launching){e.preventDefault();e.stopImmediatePropagation()}};
  ['wheel','touchmove'].forEach(t=>addEventListener(t,block,{passive:false,capture:true}));
  addEventListener('keydown',e=>{if(!launching)return;if(e.key==='Escape'||e.key==='Enter')finish();else block(e)},{capture:true});
- const n=$('#lpN'),rocket=$('#launch .lp-rocket'),pad=$('#launch .lp-pad'),cv2=$('#launch .fx'),c2=cv2.getContext('2d');
- const W=innerWidth,H=innerHeight,d=Math.min(devicePixelRatio||1,1.5);cv2.width=W*d;cv2.height=H*d;c2.setTransform(d,0,0,d,0,0);
- /* geometry: pad bottom-left, flight arcs up and across, leaving past the right edge */
+ const n=$('#lpN'),rocket=$('#launch .lp-rocket'),pad=$('#launch .lp-pad'),cv2=$('#launch .fx'),c2=cv2.getContext('2d'),sky=$('#launch .sky'),cs=sky.getContext('2d');
+ const W=innerWidth,H=innerHeight,d=Math.min(devicePixelRatio||1,1.5);
+ for(const c of [cv2,sky]){c.width=W*d;c.height=H*d;c.getContext('2d').setTransform(d,0,0,d,0,0)}
+ const R=Math.random;
+ /* stars: most steady, some twinkle */
+ const stars=Array.from({length:Math.round(W*H/5200)},()=>({x:R()*W,y:R()*H*.86,s:R()<.9?1:1.8,a:.25+R()*.6,tw:R()<.35?1+R()*3:0,ph:R()*6.3}));
+ const drawSky=now=>{cs.clearRect(0,0,W,H);for(const s of stars){const a=s.tw?s.a*(.55+.45*Math.sin(now*.001*s.tw+s.ph)):s.a;cs.fillStyle=`rgba(255,255,255,${a.toFixed(2)})`;cs.fillRect(s.x,s.y,s.s,s.s)}};
+ /* geometry: pad bottom-left, flight arcs up and across toward the moon */
  const narrow=W<700,px=W*(narrow?.24:.16),py=H*(narrow?.8:.82);
  launchEl.style.setProperty('--px',px+'px');launchEl.style.setProperty('--py',py+'px');pad.style.top=py+'px';
- const rw=rocket.offsetWidth,rh=rw*170/60,tail=rh*.7;   /* nozzle sits ~70% down the svg */
+ const rw=rocket.offsetWidth,rh=rw*170/60,tail=rh*.7;
  const P0=[px,py],P1=[px,H*.15],P2=[W*(narrow?.75:.55),-H*.08],P3=[W+rh*1.5,H*(narrow?.12:.2)];
  const bz=(t,i)=>{const u=1-t;return u*u*u*P0[i]+3*u*u*t*P1[i]+3*u*t*t*P2[i]+t*t*t*P3[i]};
  const dbz=(t,i)=>{const u=1-t;return 3*u*u*(P1[i]-P0[i])+6*u*t*(P2[i]-P1[i])+3*t*t*(P3[i]-P2[i])};
  let rx=px,ry=py,ang=0,shake=0;
  rocket.style.transformOrigin=`50% ${tail}px`;
- const place=()=>{const jx=shake?(Math.random()-.5)*shake:0,jy=shake?(Math.random()-.5)*shake*.5:0;
+ const place=()=>{const jx=shake?(R()-.5)*shake:0,jy=shake?(R()-.5)*shake*.5:0;
   rocket.style.transform=`translate(${(rx-rw/2+jx).toFixed(1)}px,${(ry-tail+jy).toFixed(1)}px) rotate(${ang.toFixed(3)}rad)`};
  place();
  const timers=[],at=(ms,f)=>timers.push(setTimeout(f,ms));
- let parts=[],phase=0,raf=0,t0=0;const R=Math.random;
+ let parts=[],phase=0,raf=0,t0=0,boomed=false;
  const FLY=2400,ease=t=>Math.pow(t,1.8);
  function emit(){
   if(phase===1)for(let i=0;i<3;i++){const s=R()<.5?-1:1;parts.push({k:0,x:px+s*R()*10,y:py-3,vx:s*(.6+R()*2.4),vy:-R()*.6,r:5+R()*6,g:.3+R()*.25,l:1,dl:.008+R()*.008})}
-  if(phase===2&&ry>-80&&rx<W+80){
-   const bx=-Math.sin(ang),by=Math.cos(ang); /* exhaust points out the back of the body */
+  if(phase===2){
+   const bx=-Math.sin(ang),by=Math.cos(ang);
    for(let i=0;i<3;i++)parts.push({k:0,x:rx+(R()-.5)*6,y:ry+(R()-.5)*6,vx:bx*(.6+R())+(R()-.5)*.6,vy:by*(.6+R())+(R()-.5)*.6,r:3+R()*4,g:.22+R()*.25,l:1,dl:.007+R()*.006});
    for(let i=0;i<4;i++)parts.push({k:1,x:rx,y:ry,vx:bx*(3+R()*4)+(R()-.5)*2,vy:by*(3+R()*4)+(R()-.5)*2,r:.8+R()*1.6,l:1,dl:.045+R()*.04,c:R()<.5?'255,209,102':'255,138,61'});
    if(py-ry<160)for(let i=0;i<4;i++){const s=R()<.5?-1:1;parts.push({k:0,x:px,y:py-3,vx:s*(1.4+R()*4),vy:-R()*1.2,r:6+R()*8,g:.45+R()*.35,l:1,dl:.006+R()*.006})}
   }}
  function tick(now){
+  if(!boomed)drawSky(now);
   if(phase===2){const t=Math.min(1,(now-t0)/FLY),e=ease(t);rx=bz(e,0);ry=bz(e,1);
-   const q=Math.max(e,.002);ang=Math.atan2(dbz(q,0),-dbz(q,1));shake=Math.max(0,2.4-t*12)}
-  if(phase){place();emit()}
+   const q=Math.max(e,.002);ang=Math.atan2(dbz(q,0),-dbz(q,1));shake=Math.max(0,2.4-t*12)+(t>.55?(t-.55)*14:0)}  /* wobble builds before the blast */
+  if(phase===1||phase===2){place();emit()}
   c2.clearRect(0,0,W,H);
   for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.l-=p.dl;
    if(p.k===0){p.vx*=.97;p.vy*=.97;p.r+=p.g;c2.fillStyle=`rgba(225,225,230,${(p.l*p.l*.09).toFixed(3)})`}
-   else{p.vy+=.1;c2.fillStyle=`rgba(${p.c},${p.l.toFixed(3)})`}
+   else{p.vy+=p.gr||.1;p.vx*=p.dr||1;p.vy*=p.dr||1;c2.fillStyle=`rgba(${p.c},${Math.min(1,p.l*1.4).toFixed(3)})`}
    if(p.l>0){c2.beginPath();c2.arc(p.x,p.y,p.r,0,6.3);c2.fill()}}
   parts=parts.filter(p=>p.l>0);raf=requestAnimationFrame(tick)}
  function burst(){for(let i=0;i<140;i++){const a=Math.PI*(1+R()),sp=2.5+R()*9;parts.push({k:1,x:px,y:py,vx:Math.cos(a)*sp*1.5,vy:Math.sin(a)*sp,r:.8+R()*2.2,l:1,dl:.012+R()*.018,c:['255,209,102','255,138,61','255,79,163'][i%3]})}}
- /* the site opens outward from the launch pad while the trail still hangs in the air */
- function reveal(ms){
+ /* the explosion: fireball grows from the rocket until the whole screen is orange, debris and embers fly out over it */
+ function explode(){
+  boomed=true;phase=3;rocket.style.visibility='hidden';
+  const bd=2*Math.hypot(Math.max(rx,W-rx),Math.max(ry,H-ry))+40;
+  launchEl.style.setProperty('--bx',rx+'px');launchEl.style.setProperty('--by',ry+'px');launchEl.style.setProperty('--bd',bd+'px');
+  launchEl.classList.add('boom');
+  for(let i=0;i<260;i++){const a=R()*6.283,sp=2+R()*R()*22,hot=R()<.55;
+   parts.push({k:1,x:rx,y:ry,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:hot?1+R()*2.4:1.5+R()*3.5,l:1,dl:.008+R()*.014,gr:.06,dr:.975,c:hot?(R()<.5?'255,250,225':'255,214,120'):(R()<.5?'70,22,6':'120,40,10')})}
+  at(950,()=>reveal(1500,rx,ry));
+ }
+ /* the orange dissolves outward from the blast point, uncovering the site */
+ function reveal(ms,cx,cy){
   if(launchEl.classList.contains('reveal'))return;timers.forEach(clearTimeout);
-  launchEl.style.setProperty('--cx',px+'px');launchEl.style.setProperty('--cy',py+'px');launchEl.classList.add('reveal');startSite();
+  launchEl.style.setProperty('--cx',cx+'px');launchEl.style.setProperty('--cy',cy+'px');launchEl.classList.add('reveal');startSite();
   const max=Math.hypot(W,H)+260,s=performance.now();
   const step=now=>{const t=Math.min(1,(now-s)/ms),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;launchEl.style.setProperty('--r',(e*max).toFixed(0)+'px');
    if(t<1)requestAnimationFrame(step);else{launching=false;cancelAnimationFrame(raf);launchEl.remove()}};requestAnimationFrame(step)}
- function finish(){if(launching)reveal(650)}
+ function finish(){if(launching)reveal(650,boomed?rx:W/2,boomed?ry:H/2)}
  $('#launch .lp-skip').addEventListener('click',finish);
  requestAnimationFrame(tick);
- at(650,()=>n.textContent='T–2');
- at(1300,()=>{n.textContent='T–1';launchEl.classList.add('ign');phase=1;shake=1.6});
+ at(700,()=>n.textContent='T–2');
+ at(1400,()=>{n.textContent='T–1';launchEl.classList.add('ign');phase=1;shake=1.6});
  at(2100,()=>{n.textContent='Liftoff';launchEl.classList.add('blast','lift');phase=2;t0=performance.now();burst()});
- at(2100+FLY*.75,()=>reveal(1400));
+ at(2100+1850,explode);
 })();
 
 /* reveal, with a fallback so nothing can stay hidden */
