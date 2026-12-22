@@ -206,54 +206,51 @@ section.s>.wrap,#contact>.wrap{position:relative;z-index:1}
 .js .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}#hero h1 span i{transform:none}}
 
-/* ---------- first-visit launch ---------- */
+/* ---------- launch intro ---------- */
 #launch{position:fixed;inset:0;z-index:200;background:#0a0a0b;color:#ececec;overflow:hidden;--r:0px;--cx:0px;--cy:0px}
-#launch.reveal{-webkit-mask:radial-gradient(circle at var(--cx) var(--cy),transparent calc(var(--r) - 1px),#000 calc(var(--r) + 220px));mask:radial-gradient(circle at var(--cx) var(--cy),transparent calc(var(--r) - 1px),#000 calc(var(--r) + 220px))}
+#launch.reveal{-webkit-mask:radial-gradient(circle at var(--cx) var(--cy),transparent calc(var(--r) - 1px),#000 calc(var(--r) + 240px));mask:radial-gradient(circle at var(--cx) var(--cy),transparent calc(var(--r) - 1px),#000 calc(var(--r) + 240px))}
+.lp-scene{position:absolute;inset:0}
+.boom .lp-scene{animation:quake .55s linear}
+@keyframes quake{0%,100%{transform:none}10%{transform:translate(-9px,5px)}20%{transform:translate(8px,-6px)}30%{transform:translate(-7px,-4px)}40%{transform:translate(6px,5px)}55%{transform:translate(-4px,3px)}70%{transform:translate(3px,-2px)}85%{transform:translate(-1px,1px)}}
 #launch .sky,#launch .fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.lp-rocket{position:absolute;left:0;top:0;width:clamp(34px,4.2vw,58px);will-change:transform;color:#f2f2f2}
-.lp-rocket svg{display:block;width:100%;height:auto;overflow:visible}
-.lp-flame{transform-origin:50% 0;transform:scaleY(0);opacity:0;transition:transform .35s,opacity .2s}
-.ign .lp-flame{opacity:1;transform:scaleY(.5);animation:flick .08s steps(2) infinite alternate}
-.lift .lp-flame{transform:scaleY(1.3)}
-@keyframes flick{from{filter:brightness(1)}to{filter:brightness(1.4)}}
-.lp-pad{position:absolute;left:calc(var(--px) - 60px);width:120px;height:2px;border-radius:2px;background:#ececec;opacity:.7}
-.lp-pad::before,.lp-pad::after{content:"";position:absolute;bottom:2px;width:2px;height:54px;background:#ececec;opacity:.45}
-.lp-pad::before{left:10%}.lp-pad::after{right:10%}
-.lp-count{position:absolute;right:clamp(20px,6vw,90px);bottom:clamp(70px,14vh,140px);text-align:right;font-family:"Geist Mono",monospace;font-size:13px;letter-spacing:.1em;color:#8a8a8f;text-transform:uppercase}
-.lp-count b{display:block;font-family:Geist,sans-serif;font-size:clamp(56px,10vw,132px);font-weight:600;letter-spacing:-.045em;color:#f2f2f2;line-height:1;margin-top:8px;text-transform:none;font-variant-numeric:tabular-nums}
-.lp-flash{position:absolute;inset:0;background:radial-gradient(circle at var(--px) var(--py),rgba(255,214,130,.85),rgba(255,120,60,.25) 12%,transparent 34%);opacity:0;pointer-events:none}
-.blast .lp-flash{animation:flash 1s ease-out forwards}
-@keyframes flash{0%{opacity:0}8%{opacity:1}100%{opacity:0}}
-.lp-ring{position:absolute;left:var(--px);top:var(--py);width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:1.5px solid #ff8a3d;opacity:0;pointer-events:none}
-.blast .lp-ring{animation:ring 1s cubic-bezier(.1,.7,.2,1) forwards}
-.blast .lp-ring.r2{animation-delay:.14s;border-color:var(--acc)}
-@keyframes ring{0%{opacity:.75;transform:scale(.2)}100%{opacity:0;transform:scale(18)}}
-.lp-skip{position:absolute;right:20px;top:20px;min-height:36px;padding:0 14px;border-radius:99px;border:1px solid #2a2a2e;background:transparent;color:#8a8a8f;font:500 12px Geist,sans-serif;cursor:pointer;transition:opacity .4s}
-.lp-skip:hover{color:#fff;border-color:#555}
-.reveal .lp-skip,.reveal .lp-count{opacity:0;transition:opacity .4s}
 .lp-moon{position:absolute;right:13%;top:13%;width:clamp(56px,7vw,96px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fbf7ea,#d9d4c4 55%,#a9a496);box-shadow:0 0 60px 10px rgba(240,235,215,.12),0 0 140px 40px rgba(240,235,215,.06);opacity:0;animation:moonin 1.4s .2s ease forwards}
 .lp-moon::before,.lp-moon::after{content:"";position:absolute;border-radius:50%;background:rgba(120,115,100,.28)}
 .lp-moon::before{width:22%;height:22%;left:24%;top:52%}
 .lp-moon::after{width:14%;height:14%;left:58%;top:26%}
 @keyframes moonin{to{opacity:1}}
-.lp-boom{position:absolute;left:var(--bx);top:var(--by);width:var(--bd);height:var(--bd);margin:calc(var(--bd)/-2) 0 0 calc(var(--bd)/-2);border-radius:50%;pointer-events:none;transform:scale(0);opacity:0;
- background:radial-gradient(circle,#fffbe8 0,#ffe39a 5%,#ffb347 14%,#ff7a1a 32%,#ff5a0a 60%,#f24a05 100%)}
-.boom .lp-boom{opacity:1;animation:boom .75s cubic-bezier(.12,.75,.2,1) forwards}
-@keyframes boom{0%{transform:scale(0)}100%{transform:scale(1)}}
-.lp-white{position:absolute;inset:0;background:#fff8e6;opacity:0;pointer-events:none}
-.boom .lp-white{animation:whiteflash .45s ease-out forwards}
-@keyframes whiteflash{0%{opacity:0}10%{opacity:.9}100%{opacity:0}}
-.boom .lp-count,.boom .lp-skip{opacity:0;transition:opacity .2s}
+/* engine light coming up from below the screen edge */
+.lp-glow{position:absolute;left:calc(var(--px) - 260px);bottom:-200px;width:520px;height:400px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,190,100,.55),rgba(255,110,40,.18) 55%,transparent);opacity:0;transition:opacity .6s}
+.ign .lp-glow{opacity:.7;animation:glowflick .12s steps(2) infinite alternate}
+.lift .lp-glow{opacity:1}
+@keyframes glowflick{from{filter:brightness(1)}to{filter:brightness(1.25)}}
+.lp-heat{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(circle at var(--bx) var(--by),#ffa640 0,#ff7a1a 28%,#e5500c 60%,#a52e08 100%)}
+.boom .lp-heat{animation:heat .8s .12s cubic-bezier(.3,.6,.3,1) forwards}
+@keyframes heat{to{opacity:1}}
+.lp-rocket{position:absolute;left:0;top:0;width:clamp(34px,4.2vw,58px);will-change:transform;color:#f2f2f2}
+.lp-rocket svg{display:block;width:100%;height:auto;overflow:visible}
+.lp-flame{transform-origin:50% 0;transform:scaleY(0);opacity:0;transition:transform .35s,opacity .2s}
+.lift .lp-flame{opacity:1;transform:scaleY(1.3);animation:flick .08s steps(2) infinite alternate}
+.boost .lp-flame{transform:scaleY(2.1)}
+@keyframes flick{from{filter:brightness(1)}to{filter:brightness(1.4)}}
+.lp-white{position:absolute;inset:0;background:#fffaf0;opacity:0;pointer-events:none}
+.boom .lp-white{animation:whiteflash .5s ease-out forwards}
+@keyframes whiteflash{0%{opacity:0}8%{opacity:.95}100%{opacity:0}}
+.lp-count{position:absolute;right:clamp(20px,6vw,90px);bottom:clamp(70px,14vh,140px);text-align:right;font-family:"Geist Mono",monospace;font-size:13px;letter-spacing:.1em;color:#8a8a8f;text-transform:uppercase;transition:opacity .3s}
+.lp-count b{display:block;font-family:Geist,sans-serif;font-size:clamp(56px,10vw,132px);font-weight:600;letter-spacing:-.045em;color:#f2f2f2;line-height:1;margin-top:8px;text-transform:none;font-variant-numeric:tabular-nums}
+.lp-skip{position:absolute;right:20px;top:20px;min-height:36px;padding:0 14px;border-radius:99px;border:1px solid #2a2a2e;background:transparent;color:#8a8a8f;font:500 12px Geist,sans-serif;cursor:pointer;transition:opacity .3s}
+.lp-skip:hover{color:#fff;border-color:#555}
+.boom .lp-count,.boom .lp-skip,.reveal .lp-count,.reveal .lp-skip{opacity:0}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <div id="launch" aria-hidden="true" hidden>
+ <div class="lp-scene">
   <canvas class="sky"></canvas>
   <div class="lp-moon"></div>
-  <div class="lp-flash"></div>
-  <span class="lp-ring"></span><span class="lp-ring r2"></span>
-  <div class="lp-pad"></div>
+  <div class="lp-glow"></div>
+  <div class="lp-heat"></div>
+  <canvas class="fx"></canvas>
   <div class="lp-rocket">
     <svg viewBox="0 0 60 170">
       <defs>
@@ -267,11 +264,10 @@ section.s>.wrap,#contact>.wrap{position:relative;z-index:1}
       <path d="M14 92 L46 92" stroke="#0a0a0b" stroke-width="1.5" opacity=".5"/>
     </svg>
   </div>
-  <div class="lp-boom"></div>
-  <canvas class="fx"></canvas>
   <div class="lp-white"></div>
-  <div class="lp-count">Launch sequence<b id="lpN">T–3</b></div>
-  <button class="lp-skip" type="button">Skip intro</button>
+ </div>
+ <div class="lp-count">Launch sequence<b id="lpN">T–3</b></div>
+ <button class="lp-skip" type="button">Skip intro</button>
 </div>
 <div id="bar"></div>
 <nav id="nav"><div class="wrap">
@@ -449,7 +445,8 @@ section.s>.wrap,#contact>.wrap{position:relative;z-index:1}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('#yr').textContent=new Date().getFullYear();
-/* ---------- launch intro: night sky, ignition, liftoff, curved flight, mid-air explosion floods the screen orange, then the site eases in ---------- */
+/* ---------- launch intro: night sky, engine light from below, rocket rises from under the screen edge, arcs over,
+   a fireball blast floods the screen, the rocket punches through it, then the site eases in from the blast point ---------- */
 const launchEl=$('#launch');let launching=false;
 const startSite=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('go')));
 (function(){
@@ -459,72 +456,101 @@ const startSite=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document
  const block=e=>{if(launching){e.preventDefault();e.stopImmediatePropagation()}};
  ['wheel','touchmove'].forEach(t=>addEventListener(t,block,{passive:false,capture:true}));
  addEventListener('keydown',e=>{if(!launching)return;if(e.key==='Escape'||e.key==='Enter')finish();else block(e)},{capture:true});
- const n=$('#lpN'),rocket=$('#launch .lp-rocket'),pad=$('#launch .lp-pad'),cv2=$('#launch .fx'),c2=cv2.getContext('2d'),sky=$('#launch .sky'),cs=sky.getContext('2d');
- const W=innerWidth,H=innerHeight,d=Math.min(devicePixelRatio||1,1.5);
+ const n=$('#lpN'),rocket=$('#launch .lp-rocket'),cv2=$('#launch .fx'),c2=cv2.getContext('2d'),sky=$('#launch .sky'),cs=sky.getContext('2d');
+ const W=innerWidth,H=innerHeight,d=Math.min(devicePixelRatio||1,1.5),R=Math.random;
  for(const c of [cv2,sky]){c.width=W*d;c.height=H*d;c.getContext('2d').setTransform(d,0,0,d,0,0)}
- const R=Math.random;
  /* stars: most steady, some twinkle */
  const stars=Array.from({length:Math.round(W*H/5200)},()=>({x:R()*W,y:R()*H*.86,s:R()<.9?1:1.8,a:.25+R()*.6,tw:R()<.35?1+R()*3:0,ph:R()*6.3}));
  const drawSky=now=>{cs.clearRect(0,0,W,H);for(const s of stars){const a=s.tw?s.a*(.55+.45*Math.sin(now*.001*s.tw+s.ph)):s.a;cs.fillStyle=`rgba(255,255,255,${a.toFixed(2)})`;cs.fillRect(s.x,s.y,s.s,s.s)}};
- /* geometry: pad bottom-left, flight arcs up and across toward the moon */
- const narrow=W<700,px=W*(narrow?.24:.16),py=H*(narrow?.8:.82);
- launchEl.style.setProperty('--px',px+'px');launchEl.style.setProperty('--py',py+'px');pad.style.top=py+'px';
+ /* flight path: starts fully below the bottom edge, climbs, arcs right and leaves past the right edge */
+ const narrow=W<700,px=W*(narrow?.26:.2);
  const rw=rocket.offsetWidth,rh=rw*170/60,tail=rh*.7;
- const P0=[px,py],P1=[px,H*.15],P2=[W*(narrow?.75:.55),-H*.08],P3=[W+rh*1.5,H*(narrow?.12:.2)];
+ launchEl.style.setProperty('--px',px+'px');
+ const P0=[px,H+rh*.5],P1=[px,H*.2],P2=[W*(narrow?.72:.55),-H*.06],P3=[W+rh*2,H*(narrow?.1:.16)];
  const bz=(t,i)=>{const u=1-t;return u*u*u*P0[i]+3*u*u*t*P1[i]+3*u*t*t*P2[i]+t*t*t*P3[i]};
  const dbz=(t,i)=>{const u=1-t;return 3*u*u*(P1[i]-P0[i])+6*u*t*(P2[i]-P1[i])+3*t*t*(P3[i]-P2[i])};
- let rx=px,ry=py,ang=0,shake=0;
+ let rx=P0[0],ry=P0[1],ang=0,shake=0,e=0;
  rocket.style.transformOrigin=`50% ${tail}px`;
  const place=()=>{const jx=shake?(R()-.5)*shake:0,jy=shake?(R()-.5)*shake*.5:0;
   rocket.style.transform=`translate(${(rx-rw/2+jx).toFixed(1)}px,${(ry-tail+jy).toFixed(1)}px) rotate(${ang.toFixed(3)}rad)`};
  place();
  const timers=[],at=(ms,f)=>timers.push(setTimeout(f,ms));
- let parts=[],phase=0,raf=0,t0=0,boomed=false;
- const FLY=2400,ease=t=>Math.pow(t,1.8);
+ let parts=[],puffs=[],rings=[],phase=0,raf=0,last=0,boomed=false,bx=0,by=0;
+ /* p.k: 0 smoke, 1 spark */
  function emit(){
-  if(phase===1)for(let i=0;i<3;i++){const s=R()<.5?-1:1;parts.push({k:0,x:px+s*R()*10,y:py-3,vx:s*(.6+R()*2.4),vy:-R()*.6,r:5+R()*6,g:.3+R()*.25,l:1,dl:.008+R()*.008})}
-  if(phase===2){
-   const bx=-Math.sin(ang),by=Math.cos(ang);
-   for(let i=0;i<3;i++)parts.push({k:0,x:rx+(R()-.5)*6,y:ry+(R()-.5)*6,vx:bx*(.6+R())+(R()-.5)*.6,vy:by*(.6+R())+(R()-.5)*.6,r:3+R()*4,g:.22+R()*.25,l:1,dl:.007+R()*.006});
-   for(let i=0;i<4;i++)parts.push({k:1,x:rx,y:ry,vx:bx*(3+R()*4)+(R()-.5)*2,vy:by*(3+R()*4)+(R()-.5)*2,r:.8+R()*1.6,l:1,dl:.045+R()*.04,c:R()<.5?'255,209,102':'255,138,61'});
-   if(py-ry<160)for(let i=0;i<4;i++){const s=R()<.5?-1:1;parts.push({k:0,x:px,y:py-3,vx:s*(1.4+R()*4),vy:-R()*1.2,r:6+R()*8,g:.45+R()*.35,l:1,dl:.006+R()*.006})}
+  if(phase===1)for(let i=0;i<3;i++)parts.push({k:0,x:px+(R()-.5)*90,y:H+10,vx:(R()-.5)*1.2,vy:-(.6+R()*1.4),r:14+R()*16,g:.35+R()*.3,l:1,dl:.006+R()*.005,lit:1});
+  if(phase>=2&&ry>-rh&&rx<W+rh){
+   const ex=-Math.sin(ang),ey=Math.cos(ang),nx=rx+ex*2,ny=ry+ey*2;
+   for(let i=0;i<3;i++)parts.push({k:0,x:nx+(R()-.5)*6,y:ny+(R()-.5)*6,vx:ex*(.6+R())+(R()-.5)*.6,vy:ey*(.6+R())+(R()-.5)*.6,r:3+R()*4,g:.22+R()*.25,l:1,dl:.007+R()*.006});
+   for(let i=0;i<(phase===3?8:4);i++)parts.push({k:1,x:nx,y:ny,vx:ex*(3+R()*5)+(R()-.5)*2,vy:ey*(3+R()*5)+(R()-.5)*2,r:.8+R()*1.6,l:1,dl:.045+R()*.04,c:R()<.5?'255,209,102':'255,138,61'});
+   if(H-ry<220&&phase===2)for(let i=0;i<4;i++)parts.push({k:0,x:px+(R()-.5)*40,y:H+6,vx:(R()<.5?-1:1)*(1.5+R()*4),vy:-(.3+R()*1.2),r:16+R()*14,g:.5+R()*.4,l:1,dl:.006+R()*.005,lit:1});
   }}
+ /* fireball colour by age: white-hot, yellow, orange, red, then soot */
+ const FS=[[0,255,250,232],[.12,255,226,140],[.3,255,160,60],[.55,238,96,26],[.8,150,62,32],[1,92,52,42]];
+ const fireCol=a=>{for(let i=1;i<FS.length;i++)if(a<=FS[i][0]){const A=FS[i-1],B=FS[i],k=(a-A[0])/(B[0]-A[0]);return [1,2,3].map(j=>A[j]+(B[j]-A[j])*k|0)}return FS[5].slice(1)};
+ function drawPuff(p){
+  const a=p.age,[r,g,b]=fireCol(a),al=p.o*(a<.6?1:1-(a-.6)/.4)*(a<.25?.6:1);c2.globalCompositeOperation=a<.25?'lighter':'source-over';
+  const gr=c2.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);
+  gr.addColorStop(0,`rgba(${r},${g},${b},${al.toFixed(3)})`);gr.addColorStop(.4,`rgba(${r},${g},${b},${(al*.6).toFixed(3)})`);gr.addColorStop(1,`rgba(${r},${g},${b},0)`);
+  c2.fillStyle=gr;c2.beginPath();c2.arc(p.x,p.y,p.r,0,6.3);c2.fill();c2.globalCompositeOperation='source-over'}
  function tick(now){
+  const dt=last?Math.min(50,now-last):16;last=now;
   if(!boomed)drawSky(now);
-  if(phase===2){const t=Math.min(1,(now-t0)/FLY),e=ease(t);rx=bz(e,0);ry=bz(e,1);
-   const q=Math.max(e,.002);ang=Math.atan2(dbz(q,0),-dbz(q,1));shake=Math.max(0,2.4-t*12)+(t>.55?(t-.55)*14:0)}  /* wobble builds before the blast */
-  if(phase===1||phase===2){place();emit()}
+  if(phase>=2){
+   const spd=phase===3?2.4:1;                      /* after the blast the rocket boosts away */
+   e=Math.min(1,e+dt/2200*spd*(.35+e*1.3));
+   rx=bz(e,0);ry=bz(e,1);const q=Math.max(e,.002);ang=Math.atan2(dbz(q,0),-dbz(q,1));
+   shake=phase===2?Math.max(0,2.2-e*10):0;
+   if(phase===2&&e>=.45)explode();
+  }
+  if(phase){place();emit()}
   c2.clearRect(0,0,W,H);
-  for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.l-=p.dl;
-   if(p.k===0){p.vx*=.97;p.vy*=.97;p.r+=p.g;c2.fillStyle=`rgba(225,225,230,${(p.l*p.l*.09).toFixed(3)})`}
-   else{p.vy+=p.gr||.1;p.vx*=p.dr||1;p.vy*=p.dr||1;c2.fillStyle=`rgba(${p.c},${Math.min(1,p.l*1.4).toFixed(3)})`}
-   if(p.l>0){c2.beginPath();c2.arc(p.x,p.y,p.r,0,6.3);c2.fill()}}
-  parts=parts.filter(p=>p.l>0);raf=requestAnimationFrame(tick)}
- function burst(){for(let i=0;i<140;i++){const a=Math.PI*(1+R()),sp=2.5+R()*9;parts.push({k:1,x:px,y:py,vx:Math.cos(a)*sp*1.5,vy:Math.sin(a)*sp,r:.8+R()*2.2,l:1,dl:.012+R()*.018,c:['255,209,102','255,138,61','255,79,163'][i%3]})}}
- /* the explosion: fireball grows from the rocket until the whole screen is orange, debris and embers fly out over it */
+  for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.l-=p.dl;if(p.l<=0)continue;
+   if(p.k===0){p.vx*=.97;p.vy*=.97;p.r+=p.g;
+    c2.fillStyle=p.lit&&!boomed?`rgba(255,${190+(p.y/H)*40|0},150,${(p.l*p.l*.1).toFixed(3)})`:`rgba(225,225,230,${(p.l*p.l*.09).toFixed(3)})`}
+   else{p.vy+=p.gr||.1;if(p.dr){p.vx*=p.dr;p.vy*=p.dr}c2.fillStyle=`rgba(${p.c},${Math.min(1,p.l*1.4).toFixed(3)})`}
+   c2.beginPath();c2.arc(p.x,p.y,p.r,0,6.3);c2.fill()}
+  parts=parts.filter(p=>p.l>0);
+  for(const p of puffs){p.x+=p.vx;p.y+=p.vy;p.vx=p.vx*p.dr+(R()-.5)*p.tu;p.vy=p.vy*p.dr-.07+(R()-.5)*p.tu;p.r+=p.g;p.g*=.985;p.age+=p.da;if(p.age<1)drawPuff(p)}
+  puffs=puffs.filter(p=>p.age<1);
+  for(const g of rings){g.r+=g.v;g.v*=.97;g.a*=.93;c2.strokeStyle=`rgba(255,240,210,${g.a.toFixed(3)})`;c2.lineWidth=g.w;c2.beginPath();c2.arc(g.x,g.y,g.r,0,6.3);c2.stroke()}
+  rings=rings.filter(g=>g.a>.02);
+  raf=requestAnimationFrame(tick)}
+ /* the blast: white flash, shockwave rings, a rolling fireball of hot puffs that cool to soot, sparks and embers,
+    the screen quakes and the sky floods orange, the rocket keeps going and boosts out of it */
  function explode(){
-  boomed=true;phase=3;rocket.style.visibility='hidden';
-  const bd=2*Math.hypot(Math.max(rx,W-rx),Math.max(ry,H-ry))+40;
-  launchEl.style.setProperty('--bx',rx+'px');launchEl.style.setProperty('--by',ry+'px');launchEl.style.setProperty('--bd',bd+'px');
-  launchEl.classList.add('boom');
-  for(let i=0;i<260;i++){const a=R()*6.283,sp=2+R()*R()*22,hot=R()<.55;
-   parts.push({k:1,x:rx,y:ry,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:hot?1+R()*2.4:1.5+R()*3.5,l:1,dl:.008+R()*.014,gr:.06,dr:.975,c:hot?(R()<.5?'255,250,225':'255,214,120'):(R()<.5?'70,22,6':'120,40,10')})}
-  at(950,()=>reveal(1500,rx,ry));
+  phase=3;boomed=true;bx=rx;by=ry;launchEl.classList.add('boom','boost');
+  launchEl.style.setProperty('--bx',bx+'px');launchEl.style.setProperty('--by',by+'px');
+  rings.push({x:bx,y:by,r:10,v:26,a:.9,w:6},{x:bx,y:by,r:4,v:17,a:.7,w:2.5});
+  const S=Math.max(W,H)/900;
+  /* irregular fireball: puffs thrown along a handful of random lobes so the cloud is lumpy, not a disc */
+  const lobes=Array.from({length:6+(R()*3|0)},()=>({a:R()*6.283,k:.6+R()*.8}));
+  const gauss=()=>(R()+R()+R()-1.5)/1.5;
+  const puff=(n,spMax,age0,da,o,rad,fromX,fromY)=>{for(let i=0;i<n;i++){const L=lobes[R()*lobes.length|0],a=L.a+gauss()*.55,sp=Math.sqrt(R())*spMax*L.k*S,rr=rad*(.35+Math.pow(R(),2)*1.8);
+   const ox=fromX?fromX():bx,oy=fromY?fromY():by;
+   puffs.push({x:ox+(R()-.5)*14*S,y:oy+(R()-.5)*14*S,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:rr*S,g:(.8+R()*3.2)*S,age:age0+R()*.15,da:da*(.7+R()*.6),o,tu:.7*S,dr:.9+R()*.06})}};
+  puff(150,18,0,.008,.55,24);                            /* the initial fireball */
+  setTimeout(()=>puff(70,10,.1,.007,.5,36),130);        /* secondary billows */
+  setTimeout(()=>{const src=puffs.filter(p=>p.age<.6);if(!src.length)return;let pk;
+   puff(40,3,.7,.006,.32,56,()=>(pk=src[R()*src.length|0]).x,()=>pk.y)},380); /* soot rising off the hot lobes */
+  for(let i=0;i<220;i++){const a=R()*6.283,sp=2+R()*R()*24;
+   parts.push({k:1,x:bx,y:by,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:.8+R()*2.2,l:1,dl:.01+R()*.015,gr:.07,dr:.975,c:R()<.6?'255,240,200':'255,170,70'})}
+  timers.forEach(clearTimeout);timers.length=0;
+  at(1350,()=>reveal(1500,bx,by));
  }
  /* the orange dissolves outward from the blast point, uncovering the site */
  function reveal(ms,cx,cy){
   if(launchEl.classList.contains('reveal'))return;timers.forEach(clearTimeout);
   launchEl.style.setProperty('--cx',cx+'px');launchEl.style.setProperty('--cy',cy+'px');launchEl.classList.add('reveal');startSite();
-  const max=Math.hypot(W,H)+260,s=performance.now();
-  const step=now=>{const t=Math.min(1,(now-s)/ms),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;launchEl.style.setProperty('--r',(e*max).toFixed(0)+'px');
+  const max=Math.hypot(W,H)+280,s=performance.now();
+  const step=now=>{const t=Math.min(1,(now-s)/ms),k=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;launchEl.style.setProperty('--r',(k*max).toFixed(0)+'px');
    if(t<1)requestAnimationFrame(step);else{launching=false;cancelAnimationFrame(raf);launchEl.remove()}};requestAnimationFrame(step)}
- function finish(){if(launching)reveal(650,boomed?rx:W/2,boomed?ry:H/2)}
+ function finish(){if(launching)reveal(650,boomed?bx:W/2,boomed?by:H/2)}
  $('#launch .lp-skip').addEventListener('click',finish);
  requestAnimationFrame(tick);
- at(700,()=>n.textContent='T–2');
- at(1400,()=>{n.textContent='T–1';launchEl.classList.add('ign');phase=1;shake=1.6});
- at(2100,()=>{n.textContent='Liftoff';launchEl.classList.add('blast','lift');phase=2;t0=performance.now();burst()});
- at(2100+1850,explode);
+ at(600,()=>n.textContent='T–2');
+ at(1200,()=>{n.textContent='T–1';launchEl.classList.add('ign');phase=1});
+ at(1800,()=>{n.textContent='Liftoff';launchEl.classList.add('lift');phase=2});
 })();
 
 /* reveal, with a fallback so nothing can stay hidden */
